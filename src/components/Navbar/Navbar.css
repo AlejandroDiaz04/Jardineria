@@ -1,0 +1,327 @@
+.navbar {
+  font-family: "Montserrat", sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  gap: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 9999;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-image {
+  width: 250px;
+  height: 300px;
+  object-fit: contain;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  animation: grow 1.2s infinite alternate;
+}
+
+@keyframes grow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.navbar-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Contenedor del menú (links + redes) */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.navbar-links li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 4px;
+  margin-right: 10px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Efecto: barra que sale desde el centro hacia los lados */
+/* .navbar-links li a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  width: 80%;
+  height: 2px;
+  background: rgb(225, 0, 255);
+  border-radius: 2px;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 0;
+} */
+
+.navbar-links li a:hover {
+  transform: scale(1.5);
+}
+
+.navbar-links li a:hover::before {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Estado persistente (cuando la sección está activa) */
+.navbar-links li a.active {
+  color: rgb(255, 255, 255);
+  background: #2c5f2d;
+  border-radius: 50px;
+}
+
+.navbar-links li a.active::before {
+  transform: translateX(-50%) scaleX(1);
+  background: #ffffff;
+}
+
+.navbar-redes {
+  display: none;
+}
+
+.navbar-button {
+  margin-left: 100px;
+}
+
+.navbar-toggle {
+  position: absolute;
+  top: 16px;
+  right: 37px;
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 10001;
+}
+
+.bar {
+  width: 40px;
+  height: 4px;
+  background: rgb(236, 173, 245);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.navbar-toggle.open .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navbar-toggle.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.open .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+button {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+button.learn-more {
+  width: 12rem;
+  height: auto;
+}
+
+button.learn-more .circle {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 3rem;
+  height: 3rem;
+  background: #2c5f2d;
+  border-radius: 1.625rem;
+}
+
+button.learn-more .circle .icon {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  background: #fff;
+}
+
+button.learn-more .circle .icon.arrow {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  left: 0.625rem;
+  width: 1.125rem;
+  height: 0.125rem;
+  background: none;
+}
+
+button.learn-more .circle .icon.arrow::before {
+  position: absolute;
+  content: "";
+  top: -0.29rem;
+  right: 0.0625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 0.125rem solid #fff;
+  border-right: 0.125rem solid #fff;
+  transform: rotate(45deg);
+}
+
+button.learn-more .button-text {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 0;
+  margin: 0 0 0 1.85rem;
+  color: #757575;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+button:hover .circle {
+  width: 100%;
+}
+
+button:hover .circle .icon.arrow {
+  background: #fff;
+  transform: translate(1rem, 0);
+}
+
+button:hover .button-text {
+  color: #fff;
+}
+@media (max-width: 1300px) {
+  .navbar {
+    padding: 0 16px;
+  }
+  .navbar-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  /* Menú desplegable */
+  .navbar-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 100px;
+    gap: 40px;
+    background: rgb(181, 150, 185);
+    transition: right 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+    z-index: 10000;
+  }
+
+  .navbar-menu.active {
+    right: 0;
+  }
+
+  /* Links en columna */
+  .navbar-links {
+    padding-right: 50px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .navbar-links li a {
+    font-size: 1.1rem;
+    padding: 12px 24px;
+  }
+
+  /* Mostrar redes sociales en mobile */
+  .navbar-redes {
+    padding-right: 30px;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  /* Mostrar botón servicios en mobile */
+  .navbar-button {
+    display: flex;
+    justify-content: center;
+    padding-right: 30px;
+  }
+
+  /* Logo más pequeño en mobile */
+  .logo-image {
+    width: 280px;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .bar {
+    margin-right: 10px;
+  }
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .navbar-menu {
+    width: 100%;
+  }
+
+  .logo-image {
+    width: 250px;
+  }
+}

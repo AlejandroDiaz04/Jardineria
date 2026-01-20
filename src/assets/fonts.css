@@ -1,0 +1,6 @@
+@font-face {
+  font-family: "MonumentExtended";
+  src: url("./assets/fonts/MonumentExtended-Bold.woff2") format("woff2"),
+    url("./assets/fonts/MonumentExtended-Bold.woff") format("woff");
+  font-weight: 100;
+}
