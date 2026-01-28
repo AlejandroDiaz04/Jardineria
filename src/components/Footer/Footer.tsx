@@ -11,7 +11,7 @@ function Footer({}: Props) {
       <div className="footer-container">
         <div className="footer-section">
           <div className="footer-logo">
-            <img src="img/logo.png" alt="Logo Jardinería" />
+            <img src="/img/logo.png" alt="Logo Jardinería" />
           </div>
           <p className="footer-description">
             Servicios de jardinería, paisajismo y mantenimiento disponibles de

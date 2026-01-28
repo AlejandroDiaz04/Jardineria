@@ -15,7 +15,7 @@ function Servicios() {
                 Ofrecemos servicios de mantenimiento regular para mantener tu
                 jardín siempre en óptimas condiciones.
               </p>
-              <VerMasButtom href="service-components/Mantenimiento-de-jardines/#Mantenimiento-de-jardines" />
+              <VerMasButtom href="/servicios/mantenimiento-de-jardines" />
             </div>
             <div className="servicio-imagen">
               <img
@@ -31,7 +31,7 @@ function Servicios() {
                 Instalamos sistemas de riego eficientes para asegurar que tus
                 plantas reciban la cantidad adecuada de agua.
               </p>
-              <VerMasButtom href="#paisajismo-empastado" />
+              <VerMasButtom href="/servicios/paisajismo-empastado" />
             </div>
             <div className="servicio-imagen">
               <img src="/img/paisajismo.jpg" alt="Paisajismo Empastado" />
@@ -44,7 +44,7 @@ function Servicios() {
                 Protege tu jardín contra plagas y enfermedades con nuestros
                 servicios de fumigación especializados.
               </p>
-              <VerMasButtom href="#fumigacion" />
+              <VerMasButtom href="/servicios/fumigacion" />
             </div>
             <div className="servicio-imagen">
               <img src="/img/fumigacion.jpg" alt="Fumigación" />
@@ -57,7 +57,7 @@ function Servicios() {
                 Nos encargamos de eliminar los yuyos de tu jardín utilizando
                 productos seguros y efectivos.
               </p>
-              <VerMasButtom href="#eliminacion-de-yuyos" />
+              <VerMasButtom href="/servicios/eliminacion-de-yuyos" />
             </div>
             <div className="servicio-imagen">
               <img src="/img/yuyos.jpeg" alt="Eliminación de yuyos" />
@@ -70,7 +70,7 @@ function Servicios() {
                 Nos encargamos de limpiar y preparar terrenos para que puedas
                 aprovechar al máximo tu espacio exterior.
               </p>
-              <VerMasButtom href="#limpieza-de-terrenos" />
+              <VerMasButtom href="/servicios/limpieza-de-terrenos" />
             </div>
             <div className="servicio-imagen">
               <img src="/img/limpieza.jpeg" alt="Limpieza de terrenos" />
@@ -84,7 +84,7 @@ function Servicios() {
                 que puedas disfrutar de un espacio acuático en perfectas
                 condiciones.
               </p>
-              <VerMasButtom href="#mantenimiento-de-piscinas" />
+              <VerMasButtom href="/servicios/mantenimiento-de-piscinas" />
             </div>
             <div className="servicio-imagen">
               <img src="/img/piletas.jpg" alt="Mantenimiento de piscinas" />

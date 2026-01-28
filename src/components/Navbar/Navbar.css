@@ -45,11 +45,11 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Contenedor del menú (links + redes) */
 .navbar-menu {
   display: flex;
   align-items: center;
   gap: 32px;
+  width: 70%;
 }
 
 .navbar-links {
@@ -115,7 +115,8 @@
 }
 
 .navbar-button {
-  margin-left: 100px;
+  /* colocar al final del todo de la navbar */
+  margin-left: auto;
 }
 
 .navbar-toggle {
@@ -132,7 +133,7 @@
 .bar {
   width: 40px;
   height: 4px;
-  background: rgb(236, 173, 245);
+  background: rgb(0, 0, 0);
   border-radius: 2px;
   transition: all 0.3s;
 }
@@ -265,7 +266,7 @@ button:hover .button-text {
     align-items: center;
     padding-top: 100px;
     gap: 40px;
-    background: rgb(181, 150, 185);
+    background: rgb(0, 167, 47);
     transition: right 0.4s cubic-bezier(0.77, 0, 0.18, 1);
     z-index: 10000;
   }

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 interface VerMasButtomProps {
@@ -8,13 +9,13 @@ interface VerMasButtomProps {
 const VerMasButtom: React.FC<VerMasButtomProps> = ({ href = "#" }) => {
   return (
     <StyledWrapper>
-      <a href={href} className="cta">
+      <Link to={href} className="cta">
         <span>más información</span>
         <svg width="15px" height="10px" viewBox="0 0 13 10">
           <path d="M1,5 L11,5" />
           <polyline points="8 1 12 5 8 9" />
         </svg>
-      </a>
+      </Link>
     </StyledWrapper>
   );
 };

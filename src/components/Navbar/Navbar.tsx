@@ -87,8 +87,6 @@ const Navbar = () => {
           <Redes />
         </div>
         <div className="navbar-button">
-          {/* que el boton apunte a #services */}
-
           <button
             className="learn-more"
             onClick={() => {

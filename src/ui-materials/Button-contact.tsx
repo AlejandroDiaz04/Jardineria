@@ -21,7 +21,7 @@ const StyledWrapper = styled.div`
     margin: auto;
     padding: 20px 30px;
     transition: all 0.2s ease;
-    border: 3px solid #ffb7c5;
+    border: 3px solid #b9ffb7;
     border-radius: 50px;
     background: #ffffffff;
     cursor: pointer;
