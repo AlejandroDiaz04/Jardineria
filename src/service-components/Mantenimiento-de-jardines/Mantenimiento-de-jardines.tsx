@@ -1,16 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import "./Mantenimiento-de-jardines.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
-import ContactButton from "../../ui-materials/Button-contact";
 import ButtonJardines from "../../ui-materials/ButtonJardines";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { useState } from "react";
 
 type Props = {};
 
@@ -103,21 +102,45 @@ const MantenimientoDeJardines = (props: Props) => {
         "Monitoreamos constantemente el progreso y ajustamos según sea necesario.",
     },
   ];
-
+  const [open, setOpen] = useState(false);
+  const handleClick = () => {
+    setOpen(!open);
+  };
+  const closeMenu = () => {
+    setOpen(false);
+  };
   return (
     <div id="mantenimiento-de-jardines" className="contenedor-jardines">
       <div className="hero1-buttons-contenedor">
-        <ul>
-          <li>
-            <Link to="/mantenimiento-de-jardines">Home</Link>
-          </li>
-          <li>
-            <Link to="/">Contact</Link>
-          </li>
-          <li>
-            <Link to="/otros-servicios">Otros Servicios</Link>
-          </li>
-        </ul>
+        <label className="burger-jardines">
+          <input checked={open} onChange={handleClick} type="checkbox" />
+          <svg viewBox="0 0 32 32">
+            <path
+              className="line line-top-bottom"
+              d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
+            />
+            <path className="line" d="M7 16 27 16" />
+          </svg>
+        </label>
+        <nav className={`navbar-jardines-contenedor ${open ? "open" : ""}`}>
+          <ul>
+            <li>
+              <Link to="/mantenimiento-de-jardines" onClick={closeMenu}>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/" onClick={closeMenu}>
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link to="/otros-servicios" onClick={closeMenu}>
+                Otros Servicios
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
       <section className="jardines-hero">
         <div className="jardines-hero1">
@@ -150,7 +173,9 @@ const MantenimientoDeJardines = (props: Props) => {
           <div className="hero3-content">
             <div className="hero3-text-buton">
               <h3>Mantenimiento de Jardines</h3>
-              <ButtonJardines />
+              <Link to="/">
+                <ButtonJardines />
+              </Link>
             </div>
             <p>Servicios profesionales</p>
             <div className="hero3-image">
@@ -162,37 +187,48 @@ const MantenimientoDeJardines = (props: Props) => {
       </section>
 
       <section className="especialista-section">
-        <div className="especialista-card">
-          <img
-            src="/img/imagen2.jpg"
-            alt="Sr. Adelino Recalde"
-            className="especialista-foto"
-          />
-          <div className="especialista-info">
-            <h3>Sr. Adelino Recalde</h3>
-            <p className="especialista-cargo">
-              Especialista en Mantenimiento de Jardines
+        <div className="especialista-content">
+          <div className="especialista-content-item-1">
+            <h1>El especialista detrás de cada jardín</h1>
+            <p>
+              Más de una década transformando espacios verdes en lugares vivos,
+              equilibrando técnica, experiencia y pasión por la naturaleza.
             </p>
-            <p className="especialista-descripcion">
-              "Con más de 15 años dedicados al cuidado de jardines, mi pasión es
-              crear y mantener espacios verdes que mejoren la calidad de vida de
-              las personas."
-            </p>
-            <div className="especialista-stats">
-              <div className="stat">
-                <span className="stat-number">500+</span>
-                <span className="stat-label">Jardines Atendidos</span>
-              </div>
-              <div className="stat">
-                <span className="stat-number">98%</span>
-                <span className="stat-label">Clientes Satisfechos</span>
-              </div>
+          </div>
+          <div className="especialista-content-item-2">
+            <div className="especialista-image-text">
+              <img src="/img/andrelino.jpeg" alt="" />
+              <h1>Sr. Andrelino Recalde</h1>
+              <p> Años de experiencia que garantiza lo mejor para tu hogar</p>
+            </div>
+          </div>
+          <div className="especialista-content-item-3">
+            <div className="lista-especialista">
+              <h2>
+                Con más de 15 años dedicados al cuidado de jardines, mi pasión
+                es crear y mantener espacios verdes que mejoren la calidad de
+                vida de las personas.
+              </h2>
+              <ul>
+                <li>+10 años de experiencia profesional</li>
+                <li>+300 clientes satisfechos</li>
+                <li>Proyectos residenciales y empresariales</li>
+                <li>Mantenimiento, diseño y recuperación de jardines</li>
+                <li>Técnicas responsables y sostenibles</li>
+              </ul>
+            </div>
+          </div>
+          <div className="especialista-content-item-4">
+            <div className="especialista-text">
+              <h1>
+                “CADA JARDIN TIENE VIDA PROPIA, MI TRABAJO ES AYUDARLO A
+                CRECER.”
+              </h1>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Servicios Section */}
       <section className="servicios-section">
         <div className="section-header">
           <h2>Nuestros Servicios</h2>

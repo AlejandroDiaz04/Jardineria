@@ -180,7 +180,7 @@
 
 .hero-subtitle {
   font-size: 1.5rem;
-  color: #27ae60;
+  color: #26e275;
   font-weight: 600;
   margin-bottom: 20px;
 }
@@ -267,79 +267,78 @@
   color: #555;
   font-weight: 600;
 }
-
-.especialista-section {
-  padding: 80px 5%;
-  height: 100%;
-}
-
-.especialista-card {
-  max-width: 1200px;
-  margin: 0 auto;
+.especialista-content {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 60px;
-  align-items: center;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  padding: 50px;
-  border-radius: 30px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
 }
-
-.especialista-foto {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 8px solid #27ae60;
-  box-shadow: 0 15px 35px rgba(39, 174, 96, 0.3);
-}
-
-.especialista-info h3 {
-  font-size: 2rem;
-  color: #2c3e50;
-  margin-bottom: 10px;
-}
-
-.especialista-cargo {
-  font-size: 1.2rem;
-  color: #27ae60;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.especialista-descripcion {
-  font-size: 1.1rem;
-  color: #555;
-  font-style: italic;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
-
-.especialista-stats {
+.especialista-content-item-1 {
   display: flex;
-  gap: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  grid-column: span 2 / span 2;
+}
+.especialista-content-item-1 h1 {
+  background: #163d03;
+  color: #f8f9fa;
+  padding: 15px 30px;
+  border-radius: 30px;
+  box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
+  -webkit-box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
+  -moz-box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
 }
 
-.stat {
-  text-align: center;
+.especialista-content-item-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  grid-row-start: 2;
 }
 
-.stat-number {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #27ae60;
+.especialista-image-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.stat-label {
-  display: block;
-  font-size: 0.9rem;
-  color: #777;
-  font-weight: 600;
+.especialista-image-text img {
+  width: 100px;
+  height: auto;
+  border: #229954 4px solid;
+  border-radius: 50%;
 }
 
-/* Servicios Section */
+.especialista-content-item-3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-row-start: 2;
+}
+.especialista-content-item-3 .lista-especialista h2 {
+  font-weight: 300;
+  padding: 15px 0;
+}
+
+.especialista-content-item-4 {
+  background-image: url("/img/imagen9.jpg");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: span 2 / span 2;
+  border-radius: 30px;
+}
+
+.especialista-text h1 {
+  font-family: "orbitron", sans-serif;
+  padding: 35px 30px;
+  backdrop-filter: blur(10px);
+  color: #f8f9fa;
+}
 .servicios-section {
   padding: 80px 5%;
   background: #f8f9fa;
@@ -704,12 +703,6 @@
     font-size: 2.5rem;
   }
 
-  .especialista-card {
-    grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
-  }
-
   .servicios-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
@@ -735,13 +728,102 @@
   color: #27ae60;
 }
 
-@media (max-width: 768px) {
-  .hero-text h1 {
-    font-size: 2rem;
-  }
+/* Estilos del burger hamburguesa */
+.burger-jardines {
+  cursor: pointer;
+}
 
-  .hero-buttons {
-    flex-direction: column;
+.burger-jardines input {
+  display: none;
+}
+
+.burger-jardines svg {
+  height: 3em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line {
+  fill: none;
+  stroke: black;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition:
+    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+.burger-jardines input:checked + svg {
+  transform: rotate(-45deg);
+}
+
+.burger-jardines input:checked + svg .line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+
+/* Estilos del menú de navegación móvil */
+.navbar-jardines-contenedor {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 250px;
+  height: 100vh;
+  background-color: #fff;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: right 0.4s ease;
+  z-index: 998;
+  padding-top: 80px;
+}
+
+.navbar-jardines-contenedor.open {
+  right: 0;
+}
+
+.navbar-jardines-contenedor ul {
+  flex-direction: column;
+  gap: 0;
+}
+
+.navbar-jardines-contenedor li a {
+  display: block;
+  padding: 20px 30px;
+  border-radius: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.navbar-jardines-contenedor li a:hover {
+  background-color: #27ae60;
+  color: white;
+}
+
+/* Media queries */
+@media (max-width: 768px) {
+  .jardines-hero1 {
+    grid-row-start: 1;
+    grid-column: span 4 / span 4;
+  }
+  .jardines-hero2 {
+    grid-row-start: 2;
+    grid-column: span 4 / span 4;
+    flex-direction: row;
+  }
+  .jardines-hero3 {
+    grid-row-start: 3;
+    grid-column: span 4 / span 4;
+  }
+  .jardines-hero4 {
+    grid-row-start: 4;
+    grid-column: span 4 / span 4;
+  }
+  .hero1-text {
+    top: 0%;
+    font-size: 0.9rem;
   }
 
   .section-header h2 {
@@ -768,5 +850,39 @@
     width: 60px;
     height: 60px;
     font-size: 1.5rem;
+  }
+}
+
+/* Desktop - Mostrar menú normal y ocultar hamburguesa */
+@media (min-width: 769px) {
+  .burger-jardines {
+    display: none;
+  }
+
+  .navbar-jardines-contenedor {
+    position: relative;
+    right: 0;
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    box-shadow: none;
+    padding-top: 0;
+  }
+
+  .navbar-jardines-contenedor ul {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .navbar-jardines-contenedor li a {
+    padding: 15px 25px;
+    border-radius: 50px;
+    backdrop-filter: blur(30px);
+    background-color: rgba(189, 189, 189, 0.226);
+  }
+
+  .navbar-jardines-contenedor li a:hover {
+    background-color: rgba(189, 189, 189, 0.4);
+    color: inherit;
   }
 }
