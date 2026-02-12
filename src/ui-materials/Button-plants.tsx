@@ -5,7 +5,7 @@ const ButtonPlants = () => {
   return (
     <StyledWrapper>
       <button>
-        Button
+        Servicios
         <div className="icon-1">
           <svg
             xmlnsXlink="http://www.w3.org/1999/xlink"
@@ -90,9 +90,9 @@ const StyledWrapper = styled.div`
     padding: 15px 45px;
     font-size: 17px;
     font-weight: 500;
-    color: #ffffffff;
+    color: rgb(0, 0, 0);
     cursor: pointer;
-    border: 1px solid #ffffffff;
+    border: 1px solid rgb(0, 0, 0);
     background: transparent; /* sin fondo */
     box-shadow: none; /* quitar sombras internas/externas */
     border-radius: 50px;

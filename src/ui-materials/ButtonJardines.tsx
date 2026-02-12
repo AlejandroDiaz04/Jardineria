@@ -6,7 +6,7 @@ const ButtonJardines = () => {
     <StyledWrapper>
       <div className="box">
         <div className="arrow right" />
-        <div className="text">Learn More</div>
+        <div className="text">Servicios</div>
       </div>
     </StyledWrapper>
   );

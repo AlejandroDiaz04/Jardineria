@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 type Props = {};
@@ -22,12 +23,34 @@ function Footer({}: Props) {
         <div className="footer-section">
           <h3>Servicios</h3>
           <ul>
-            <li>Mantenimiento de Jardines</li>
-            <li>Paisajismo Empastado</li>
-            <li>Fumigación</li>
-            <li>Eliminación de yuyos</li>
-            <li>Diseño de espacios verdes</li>
-            <li>Poda de árboles</li>
+            <li>
+              <Link to="/servicios/Mantenimiento-de-jardines">
+                Mantenimiento de jardines
+              </Link>
+            </li>
+            <li>
+              <Link to="/servicios/Paisajismo-Empastado">
+                Paisajismo Empastado
+              </Link>
+            </li>
+            <li>
+              <Link to="/servicios/Fumigacion">Fumigación</Link>
+            </li>
+            <li>
+              <Link to="/servicios/Eliminacion-de-yuyos">
+                Eliminación de yuyos
+              </Link>
+            </li>
+            <li>
+              <Link to="/servicios/Limpieza-de-terrenos">
+                Limpieza de terrenos
+              </Link>
+            </li>
+            <li>
+              <Link to="/servicios/Mantenimiento-de-piscinas">
+                Mantenimiento de piscinas
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -35,13 +58,13 @@ function Footer({}: Props) {
           <h3>Navegación</h3>
           <ul>
             <li>
-              <a href="#home">Inicio</a>
+              <a href="/#home">Inicio</a>
             </li>
             <li>
-              <a href="#services">Servicios</a>
+              <a href="/#services">Servicios</a>
             </li>
             <li>
-              <a href="#about">Nosotros</a>
+              <a href="/#about">Nosotros</a>
             </li>
             <li>
               <a href="#contact">Contacto</a>
@@ -62,7 +85,16 @@ function Footer({}: Props) {
               >
                 <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
               </svg>
-              <span>+54 9 11 XXXX-XXXX</span>
+              <span>
+                <button
+                  onClick={() =>
+                    window.open("https://wa.me/595983576484", "_blank")
+                  }
+                  style={{ color: "white" }}
+                >
+                  +595 983 576484
+                </button>
+              </span>
             </li>
             <li>
               <svg
@@ -86,7 +118,7 @@ function Footer({}: Props) {
               >
                 <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
               </svg>
-              <span>Buenos Aires, Argentina</span>
+              <span>Capiata, Paraguay</span>
             </li>
           </ul>
           <div className="footer-social">

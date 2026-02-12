@@ -1,8 +1,328 @@
 .contenedor-jardines {
   font-family: "Montserrat", sans-serif;
   width: 100%;
+  /* FIX: Evita scroll horizontal causado por elementos fixed/absolute que se salen */
+  overflow-x: hidden;
 }
 
+/* ============================================================
+   NAVBAR / BURGER — Sistema completo y consistente
+   ============================================================ */
+
+/*
+  FIX PRINCIPAL:
+  El contenedor del burger + nav se pone en `fixed` con tamaño 0,
+  para que NO ocupe espacio en el layout (sin huecos).
+  El burger en sí es visible; el panel de navegación se desliza desde la derecha.
+*/
+.hero1-buttons-contenedor {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 9999;
+  /* FIX: width/height 0 → no ocupa espacio en el layout */
+  width: 0;
+  height: 0;
+}
+
+/* Burger visible en esquina superior derecha */
+.burger-jardines {
+  cursor: pointer;
+  position: fixed;
+  top: 12px;
+  right: 15px;
+  z-index: 10000;
+  /* FIX: evita que el label ocupe espacio en flujo normal */
+  display: block;
+  width: fit-content;
+  height: fit-content;
+}
+
+.burger-jardines input {
+  display: none;
+}
+
+.burger-jardines svg {
+  height: 3em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.line {
+  fill: none;
+  stroke: black;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition:
+    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+.burger-jardines input:checked + svg {
+  transform: rotate(-45deg);
+}
+
+.burger-jardines input:checked + svg .line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+
+/* Panel de navegación mobile — oculto por defecto fuera de pantalla */
+.navbar-jardines-contenedor {
+  position: fixed;
+  top: 0;
+  right: -280px; /* oculto fuera de pantalla */
+  width: 260px;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.15);
+  transition: right 0.4s ease;
+  z-index: 9998; /* debajo del burger (10000) */
+  padding-top: 70px;
+  overflow-y: auto;
+}
+
+.navbar-jardines-contenedor.open {
+  right: 0;
+}
+
+.navbar-jardines-contenedor ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navbar-jardines-contenedor li a {
+  display: block;
+  padding: 18px 28px;
+  border-radius: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+  color: #2c3e50;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-jardines-contenedor li a:hover {
+  background-color: #27ae60;
+  color: white;
+}
+
+/* ============================================================
+   DROPDOWN
+   ============================================================ */
+.dropdown-item {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 18px 28px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: "Montserrat", sans-serif;
+  color: #2c3e50;
+  transition: all 0.3s ease;
+}
+
+.dropdown-toggle:hover {
+  background-color: #27ae60;
+  color: white;
+}
+
+.dropdown-arrow {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+  margin-left: auto;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.dropdown-menu.show {
+  max-height: 500px;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+
+.dropdown-menu li {
+  border-left: 3px solid #27ae60;
+}
+
+.dropdown-menu li a {
+  padding: 14px 28px 14px 38px !important;
+  display: block;
+  color: #2c3e50;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.92rem;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #27ae60 !important;
+  color: white !important;
+  padding-left: 44px !important;
+}
+
+/* ============================================================
+   DESKTOP (≥ 1269px): nav horizontal, burger oculto
+   ============================================================ */
+@media (min-width: 1269px) {
+  /* Ocultar burger en desktop */
+  .burger-jardines {
+    display: none;
+  }
+
+  /*
+    FIX DESKTOP:
+    El contenedor vuelve a ser un bloque visible en la esquina.
+    Usamos position: fixed para que flote sobre el contenido.
+    width: auto y height: auto para que tome su tamaño natural.
+  */
+  .hero1-buttons-contenedor {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    width: auto;
+    height: auto;
+    z-index: 9999;
+  }
+
+  /* El panel de nav en desktop se comporta como inline, no como panel deslizable */
+  .navbar-jardines-contenedor {
+    position: static; /* FIX: no fixed → no interfiere con layout ni causa hueco */
+    right: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    box-shadow: none;
+    padding-top: 0;
+    overflow-y: visible;
+    transition: none;
+  }
+
+  /* Asegura que el panel siempre sea visible en desktop */
+  .navbar-jardines-contenedor,
+  .navbar-jardines-contenedor.open {
+    right: auto;
+  }
+
+  .navbar-jardines-contenedor ul {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .navbar-jardines-contenedor li a {
+    padding: 12px 22px;
+    border-radius: 50px;
+    backdrop-filter: blur(30px);
+    background-color: rgba(189, 189, 189, 0.226);
+    white-space: nowrap;
+    color: inherit;
+  }
+
+  .navbar-jardines-contenedor li a:hover {
+    background-color: rgba(189, 189, 189, 0.45);
+    color: inherit;
+  }
+
+  /* Dropdown en desktop */
+  .dropdown-toggle {
+    padding: 12px 22px;
+    border-radius: 50px;
+    backdrop-filter: blur(30px);
+    background-color: rgba(189, 189, 189, 0.226);
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .dropdown-toggle:hover {
+    background-color: rgba(189, 189, 189, 0.45);
+    color: inherit;
+  }
+
+  .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 300px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .dropdown-menu.show {
+    max-height: 500px;
+  }
+
+  .dropdown-menu li {
+    border-left: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .dropdown-menu li:first-child a {
+    border-radius: 15px 15px 0 0;
+  }
+
+  .dropdown-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-menu li:last-child a {
+    border-radius: 0 0 15px 15px;
+  }
+
+  .dropdown-menu li a {
+    padding: 14px 24px !important;
+    background-color: white;
+    color: #2c3e50;
+  }
+
+  .dropdown-menu li a:hover {
+    background-color: #27ae60 !important;
+    color: white !important;
+    padding-left: 28px !important;
+  }
+}
+
+/* ============================================================
+   HERO SECTIONS
+   ============================================================ */
 .jardines-hero {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -11,16 +331,20 @@
   height: 100vh;
   padding-bottom: 20px;
 }
+
 .jardines-hero1 {
   grid-column: span 4 / span 4;
   height: 100%;
+  position: relative; /* FIX: necesario para el hero1-text absolute */
 }
+
 .jardines-hero1 img {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: cover; /* FIX: era "coantain" (typo) → cover */
 }
+
 .hero1-text {
   position: absolute;
   width: 90%;
@@ -30,6 +354,7 @@
   z-index: 10;
   max-width: 1000px;
 }
+
 .hero1-text button {
   margin-top: 20px;
   padding: 15px 35px;
@@ -46,31 +371,6 @@
   transform: scale(1.05);
 }
 
-.hero1-buttons-contenedor {
-  position: fixed;
-  top: 2%;
-  right: 4%;
-  z-index: 9999;
-}
-
-.hero1-buttons-contenedor ul {
-  display: flex;
-  gap: 20px;
-  list-style: none;
-}
-
-.hero1-buttons-contenedor li a {
-  padding: 15px 25px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(30px);
-  background-color: rgba(189, 189, 189, 0.226);
-  color: inherit;
-  text-decoration: none;
-  cursor: default;
-}
-
 .jardines-hero2 {
   grid-column: span 2 / span 2;
   grid-row-start: 2;
@@ -83,7 +383,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  backdrop-filter: blur(30px);
 }
 
 .jardines-hero2 .hero2-content2 .btn-jardines-1 {
@@ -92,6 +391,12 @@
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s ease;
+  background: transparent;
+}
+
+.jardines-hero2 .hero2-content2 .btn-jardines-1:hover {
+  background: #000000;
+  color: #ffffff;
 }
 
 .jardines-hero2 .hero2-content2 .btn-jardines-2 {
@@ -101,18 +406,22 @@
   justify-content: flex-start;
   cursor: pointer;
   transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+}
+
+.jardines-hero2 .hero2-content2 .btn-jardines-2:hover {
+  text-decoration: underline;
 }
 
 .jardines-hero2 .hero2-content {
   width: 100%;
   height: 100%;
-  background-image: url("/img/paisajismo.jpg");
+  background-image: url("/img/jardin3.jpeg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 30px;
-
-  backdrop-filter: blur(30px);
 }
 
 .jardines-hero3 {
@@ -121,11 +430,13 @@
   border-radius: 30px;
   height: 100%;
 }
+
 .jardines-hero3 h3 {
   text-align: center;
   margin-top: 15px;
   font-weight: 300;
 }
+
 .hero3-text-buton {
   width: 100%;
   display: flex;
@@ -154,13 +465,17 @@
 .jardines-hero4 {
   grid-column-start: 4;
   grid-row-start: 2;
-  background-image: url("/img/imagen13.jpg");
+  background-image: url("/img/jardin6.jpeg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 30px;
   height: 100%;
 }
+
+/* ============================================================
+   HERO CONTENT (sección debajo del hero principal)
+   ============================================================ */
 .hero-content {
   max-width: 1400px;
   margin: 0 auto;
@@ -267,12 +582,17 @@
   color: #555;
   font-weight: 600;
 }
+
+/* ============================================================
+   ESPECIALISTA
+   ============================================================ */
 .especialista-content {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 8px;
 }
+
 .especialista-content-item-1 {
   display: flex;
   flex-direction: column;
@@ -280,14 +600,13 @@
   justify-content: center;
   grid-column: span 2 / span 2;
 }
+
 .especialista-content-item-1 h1 {
   background: #163d03;
   color: #f8f9fa;
   padding: 15px 30px;
   border-radius: 30px;
   box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
-  -webkit-box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
-  -moz-box-shadow: 23px 20px 37px -24px rgba(0, 0, 0, 0.98);
 }
 
 .especialista-content-item-2 {
@@ -318,6 +637,7 @@
   align-items: center;
   grid-row-start: 2;
 }
+
 .especialista-content-item-3 .lista-especialista h2 {
   font-weight: 300;
   padding: 15px 0;
@@ -339,6 +659,10 @@
   backdrop-filter: blur(10px);
   color: #f8f9fa;
 }
+
+/* ============================================================
+   SERVICIOS
+   ============================================================ */
 .servicios-section {
   padding: 80px 5%;
   background: #f8f9fa;
@@ -394,7 +718,29 @@
   font-size: 1rem;
 }
 
-/* Proceso Section */
+.servicios-swiper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.swiper-pagination-bullet {
+  background: #27ae60;
+  opacity: 0.4;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #27ae60;
+}
+
+/* ============================================================
+   PROCESO
+   ============================================================ */
 .proceso-section {
   padding: 80px 5%;
   background: white;
@@ -458,11 +804,17 @@
   line-height: 1.8;
 }
 
-/* Beneficios Section */
+/* ============================================================
+   BENEFICIOS
+   ============================================================ */
 .beneficios-section {
   padding: 80px 5%;
-  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+  background-image: url("/img/jardin7.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: white;
+  border-radius: 30px;
 }
 
 .beneficios-section .section-header h2,
@@ -517,7 +869,9 @@
   opacity: 0.9;
 }
 
-/* Planes Section */
+/* ============================================================
+   PLANES
+   ============================================================ */
 .planes-section {
   padding: 80px 5%;
   background: #f8f9fa;
@@ -625,7 +979,9 @@
   box-shadow: 0 5px 20px rgba(39, 174, 96, 0.3);
 }
 
-/* CTA Section */
+/* ============================================================
+   CTA
+   ============================================================ */
 .cta-section {
   margin-top: 80px;
   padding: 100px 5%;
@@ -692,7 +1048,11 @@
   transform: translateY(-3px);
 }
 
-/* Responsive Design */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
 @media (max-width: 1024px) {
   .hero-content {
     grid-template-columns: 1fr;
@@ -708,122 +1068,45 @@
   }
 }
 
-.servicios-swiper {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding-bottom: 60px;
-}
-
-.swiper-pagination-bullet {
-  background: #27ae60;
-  opacity: 0.4;
-}
-
-.swiper-pagination-bullet-active {
-  opacity: 1;
-}
-
-.swiper-button-next,
-.swiper-button-prev {
-  color: #27ae60;
-}
-
-/* Estilos del burger hamburguesa */
-.burger-jardines {
-  cursor: pointer;
-}
-
-.burger-jardines input {
-  display: none;
-}
-
-.burger-jardines svg {
-  height: 3em;
-  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.line {
-  fill: none;
-  stroke: black;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 3;
-  transition:
-    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
-    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.line-top-bottom {
-  stroke-dasharray: 12 63;
-}
-
-.burger-jardines input:checked + svg {
-  transform: rotate(-45deg);
-}
-
-.burger-jardines input:checked + svg .line-top-bottom {
-  stroke-dasharray: 20 300;
-  stroke-dashoffset: -32.42;
-}
-
-/* Estilos del menú de navegación móvil */
-.navbar-jardines-contenedor {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 250px;
-  height: 100vh;
-  background-color: #fff;
-  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-  transition: right 0.4s ease;
-  z-index: 998;
-  padding-top: 80px;
-}
-
-.navbar-jardines-contenedor.open {
-  right: 0;
-}
-
-.navbar-jardines-contenedor ul {
-  flex-direction: column;
-  gap: 0;
-}
-
-.navbar-jardines-contenedor li a {
-  display: block;
-  padding: 20px 30px;
-  border-radius: 0;
-  background-color: transparent;
-  backdrop-filter: none;
-}
-
-.navbar-jardines-contenedor li a:hover {
-  background-color: #27ae60;
-  color: white;
-}
-
-/* Media queries */
+/* Mobile */
 @media (max-width: 768px) {
+  .jardines-hero1 img {
+    object-fit: cover;
+    height: 60vh;
+  }
+
   .jardines-hero1 {
     grid-row-start: 1;
     grid-column: span 4 / span 4;
   }
+
   .jardines-hero2 {
     grid-row-start: 2;
     grid-column: span 4 / span 4;
     flex-direction: row;
   }
+
   .jardines-hero3 {
     grid-row-start: 3;
     grid-column: span 4 / span 4;
   }
+
   .jardines-hero4 {
     grid-row-start: 4;
     grid-column: span 4 / span 4;
   }
+
   .hero1-text {
-    top: 0%;
+    top: 5%;
     font-size: 0.9rem;
+  }
+
+  .hero1-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero1-text p {
+    font-size: 1rem;
   }
 
   .section-header h2 {
@@ -853,36 +1136,22 @@
   }
 }
 
-/* Desktop - Mostrar menú normal y ocultar hamburguesa */
-@media (min-width: 769px) {
-  .burger-jardines {
-    display: none;
+/* Mobile pequeño (≤ 360px) */
+@media (max-width: 360px) {
+  .jardines-hero1 img {
+    height: 55vh;
   }
 
-  .navbar-jardines-contenedor {
-    position: relative;
-    right: 0;
-    width: auto;
-    height: auto;
-    background-color: transparent;
-    box-shadow: none;
-    padding-top: 0;
+  .hero1-text {
+    top: 8%;
+    font-size: 0.85rem;
   }
 
-  .navbar-jardines-contenedor ul {
-    flex-direction: row;
-    gap: 20px;
+  .hero1-text h1 {
+    font-size: 1.3rem;
   }
 
-  .navbar-jardines-contenedor li a {
-    padding: 15px 25px;
-    border-radius: 50px;
-    backdrop-filter: blur(30px);
-    background-color: rgba(189, 189, 189, 0.226);
-  }
-
-  .navbar-jardines-contenedor li a:hover {
-    background-color: rgba(189, 189, 189, 0.4);
-    color: inherit;
+  .hero1-text p {
+    font-size: 0.9rem;
   }
 }

@@ -1,15 +1,11 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import "./Mantenimiento-de-jardines.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import ButtonJardines from "../../ui-materials/ButtonJardines";
-
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import { useState } from "react";
+import "aos/dist/aos.css";
 
 type Props = {};
 
@@ -102,15 +98,28 @@ const MantenimientoDeJardines = (props: Props) => {
         "Monitoreamos constantemente el progreso y ajustamos según sea necesario.",
     },
   ];
+
   const [open, setOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
   const handleClick = () => {
     setOpen(!open);
   };
+
   const closeMenu = () => {
     setOpen(false);
+    setDropdownOpen(false);
   };
+
+  const toggleDropdown = () => {
+    setDropdownOpen(!dropdownOpen);
+  };
+
   return (
     <div id="mantenimiento-de-jardines" className="contenedor-jardines">
+      {/* FIX: Eliminado data-aos="fade-left" del contenedor del burger.
+          AOS animaba el wrapper y causaba desplazamiento horizontal al animarse.
+          El burger ya es position:fixed, no necesita animación de entrada. */}
       <div className="hero1-buttons-contenedor">
         <label className="burger-jardines">
           <input checked={open} onChange={handleClick} type="checkbox" />
@@ -125,35 +134,84 @@ const MantenimientoDeJardines = (props: Props) => {
         <nav className={`navbar-jardines-contenedor ${open ? "open" : ""}`}>
           <ul>
             <li>
-              <Link to="/mantenimiento-de-jardines" onClick={closeMenu}>
-                Home
-              </Link>
+              <a href="#jardines-hero" onClick={closeMenu}>
+                Inicio
+              </a>
             </li>
             <li>
-              <Link to="/" onClick={closeMenu}>
-                Contact
-              </Link>
+              <a href="#footer-jardines" onClick={closeMenu}>
+                Contacto
+              </a>
             </li>
-            <li>
-              <Link to="/otros-servicios" onClick={closeMenu}>
+            <li className="dropdown-item">
+              <button
+                className="dropdown-toggle"
+                onClick={toggleDropdown}
+                aria-expanded={dropdownOpen}
+              >
                 Otros Servicios
-              </Link>
+                <span
+                  className={`dropdown-arrow ${dropdownOpen ? "open" : ""}`}
+                >
+                  ▼
+                </span>
+              </button>
+              <ul className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
+                <li>
+                  <Link
+                    to="/servicios/paisajismo-empastado"
+                    onClick={closeMenu}
+                  >
+                    Paisajismo Empastado
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/servicios/fumigacion" onClick={closeMenu}>
+                    Fumigación
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/servicios/eliminacion-de-yuyos"
+                    onClick={closeMenu}
+                  >
+                    Eliminación de yuyos con productos garantizados
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/servicios/limpieza-de-terrenos"
+                    onClick={closeMenu}
+                  >
+                    Limpieza de terrenos
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/servicios/mantenimiento-de-piscinas"
+                    onClick={closeMenu}
+                  >
+                    Mantenimiento de piscinas y construcción
+                  </Link>
+                </li>
+              </ul>
             </li>
           </ul>
         </nav>
       </div>
-      <section className="jardines-hero">
+
+      <section id="jardines-hero" className="jardines-hero">
         <div className="jardines-hero1">
           <div className="hero1-text">
-            <h1>
+            <h1 data-aos="fade-right">
               MANTENIMIENTO DE JARDINES, TRANSFORMAMOS TU ESPACIO EN UN OASIS
             </h1>
-            <p>
+            <p data-aos="fade-left">
               SERVICIOS PROFESIONALES PARA EL CUIDADO Y EMBELLECIMIENTO DE TUS
               ESPACIOS VERDES.
             </p>
             <Link to="/">
-              <button>Volver a la pagina principal</button>
+              <button data-aos="fade-up">Volver a la pagina principal</button>
             </Link>
           </div>
           <img src="/img/fondo-jardin.png" alt="" />
@@ -161,78 +219,41 @@ const MantenimientoDeJardines = (props: Props) => {
         <div className="jardines-hero2">
           <div className="hero2-content"></div>
           <div className="hero2-content2">
-            <button className="btn-jardines-1">Show more </button>
-            <p>
+            <button className="btn-jardines-1" data-aos="fade-right">
+              Ver más
+            </button>
+            <p data-aos="fade-left">
               Servicios profesionales para el cuidado y embellecimiento de tus
               espacios verdes.
             </p>
-            <button className="btn-jardines-2">Show more</button>
+            <button className="btn-jardines-2" data-aos="fade-right">
+              Ver más
+            </button>
           </div>
         </div>
         <div className="jardines-hero3">
           <div className="hero3-content">
-            <div className="hero3-text-buton">
+            <div className="hero3-text-buton" data-aos="fade-left">
               <h3>Mantenimiento de Jardines</h3>
-              <Link to="/">
+              <a href="#servicios-jardines">
                 <ButtonJardines />
-              </Link>
+              </a>
             </div>
-            <p>Servicios profesionales</p>
+            <p data-aos="fade-right">Servicios profesionales</p>
             <div className="hero3-image">
-              <img src="/img/imagen12.jpg" alt="Mantenimiento de Jardines" />
+              <img src="/img/jardin2.jpeg" alt="Mantenimiento de Jardines" />
             </div>
           </div>
         </div>
         <div className="jardines-hero4"></div>
       </section>
 
-      <section className="especialista-section">
-        <div className="especialista-content">
-          <div className="especialista-content-item-1">
-            <h1>El especialista detrás de cada jardín</h1>
-            <p>
-              Más de una década transformando espacios verdes en lugares vivos,
-              equilibrando técnica, experiencia y pasión por la naturaleza.
-            </p>
-          </div>
-          <div className="especialista-content-item-2">
-            <div className="especialista-image-text">
-              <img src="/img/andrelino.jpeg" alt="" />
-              <h1>Sr. Andrelino Recalde</h1>
-              <p> Años de experiencia que garantiza lo mejor para tu hogar</p>
-            </div>
-          </div>
-          <div className="especialista-content-item-3">
-            <div className="lista-especialista">
-              <h2>
-                Con más de 15 años dedicados al cuidado de jardines, mi pasión
-                es crear y mantener espacios verdes que mejoren la calidad de
-                vida de las personas.
-              </h2>
-              <ul>
-                <li>+10 años de experiencia profesional</li>
-                <li>+300 clientes satisfechos</li>
-                <li>Proyectos residenciales y empresariales</li>
-                <li>Mantenimiento, diseño y recuperación de jardines</li>
-                <li>Técnicas responsables y sostenibles</li>
-              </ul>
-            </div>
-          </div>
-          <div className="especialista-content-item-4">
-            <div className="especialista-text">
-              <h1>
-                “CADA JARDIN TIENE VIDA PROPIA, MI TRABAJO ES AYUDARLO A
-                CRECER.”
-              </h1>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="servicios-section">
+      <section className="servicios-section" id="servicios-jardines">
         <div className="section-header">
-          <h2>Nuestros Servicios</h2>
-          <p>Todo lo que tu jardín necesita en un solo lugar</p>
+          <h2 data-aos="fade-up-right">Nuestros Servicios</h2>
+          <p data-aos="fade-up-left">
+            Todo lo que tu jardín necesita en un solo lugar
+          </p>
         </div>
         <Swiper
           modules={[Navigation, Pagination]}
@@ -266,11 +287,12 @@ const MantenimientoDeJardines = (props: Props) => {
         </Swiper>
       </section>
 
-      {/* Proceso Section */}
       <section className="proceso-section">
         <div className="section-header">
-          <h2>Nuestro Proceso</h2>
-          <p>Cómo trabajamos para garantizar los mejores resultados</p>
+          <h2 data-aos="fade-up-right">Nuestro Proceso</h2>
+          <p data-aos="fade-up-left">
+            Cómo trabajamos para garantizar los mejores resultados
+          </p>
         </div>
         <div className="proceso-timeline">
           {proceso.map((item, index) => (
@@ -285,11 +307,12 @@ const MantenimientoDeJardines = (props: Props) => {
         </div>
       </section>
 
-      {/* Beneficios Section */}
       <section className="beneficios-section">
         <div className="section-header">
-          <h2>¿Por Qué Elegirnos?</h2>
-          <p>Beneficios de confiar en nuestro servicio profesional</p>
+          <h2 data-aos="fade-up-right">¿Por Qué Elegirnos?</h2>
+          <p data-aos="fade-up-left">
+            Beneficios de confiar en nuestro servicio profesional
+          </p>
         </div>
         <div className="beneficios-grid">
           {beneficios.map((beneficio, index) => (
@@ -302,11 +325,10 @@ const MantenimientoDeJardines = (props: Props) => {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="cta-section">
         <div className="cta-content">
-          <h2>¿Listo para Transformar tu Jardín?</h2>
-          <p>
+          <h2 data-aos="fade-right">¿Listo para Transformar tu Jardín?</h2>
+          <p data-aos="fade-left">
             Contáctanos hoy y recibe una evaluación gratuita de tu jardín. ¡Tu
             espacio verde perfecto te está esperando!
           </p>
@@ -314,13 +336,21 @@ const MantenimientoDeJardines = (props: Props) => {
             <button className="btn-cta-primary">
               Agendar Evaluación Gratuita
             </button>
-            <button className="btn-cta-secondary">
-              WhatsApp: +595 XXX XXX XXX
+            <button
+              onClick={() =>
+                window.open("https://wa.me/595983576484", "_blank")
+              }
+              className="btn-cta-secondary"
+            >
+              WhatsApp: +595 983 576484
             </button>
           </div>
         </div>
       </section>
-      <Footer />
+
+      <div id="footer-jardines">
+        <Footer />
+      </div>
     </div>
   );
 };

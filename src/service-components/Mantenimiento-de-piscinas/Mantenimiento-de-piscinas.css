@@ -1,0 +1,7 @@
+.piscinas-hero {
+  background-image: url("/img/mantenimiento-de-piscinas-fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 30px;
+  height: 98vh;
+}

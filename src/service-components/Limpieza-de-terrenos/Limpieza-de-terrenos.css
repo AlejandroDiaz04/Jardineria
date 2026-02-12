@@ -1,0 +1,7 @@
+.limpieza-de-terrenos-hero {
+  background-image: url("/img/limpieza-de-terrenos-fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 30px;
+  height: 98vh;
+}
