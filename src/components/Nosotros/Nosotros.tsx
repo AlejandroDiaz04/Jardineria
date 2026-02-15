@@ -1,10 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Nosotros.css";
 import ContactButton from "../../ui-materials/Button-contact";
 import TestimonialCard from "../../ui-materials/Reviews";
 import ShinyText from "../../ui-materials/ShinyText";
 import TextType from "../../ui-materials/BlurText";
-import { Link } from "react-router-dom";
 
 const Nosotros: React.FC = () => {
   const allTestimonials = [
@@ -119,9 +118,9 @@ const Nosotros: React.FC = () => {
         <div className="nosotros4">
           <img src="img/prueba2.png" alt="" />
           <div className="contact-btn-container">
-              <a href="#contact">
+            <a href="#contact">
               <ContactButton />
-              </a>
+            </a>
           </div>
         </div>
         <div className="nosotros5">

@@ -9,7 +9,7 @@ import "aos/dist/aos.css";
 
 type Props = {};
 
-const MantenimientoDeJardines = (props: Props) => {
+const MantenimientoDeJardines = ({}: Props) => {
   const servicios = [
     {
       titulo: "Poda Profesional",

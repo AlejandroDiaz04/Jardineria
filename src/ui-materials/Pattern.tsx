@@ -1,4 +1,3 @@
-import React from "react";
 import styled from "styled-components";
 
 const Pattern = () => {
@@ -20,9 +19,11 @@ const StyledWrapper = styled.div`
     height: 100vh;
     /* Add your background pattern here */
     /* background-color: lightblue; */
-    background-image: radial-gradient(#000 5%, #0000 6%),
-      radial-gradient(#000 5%, #0000 6%);
-    background-position: 0 0, calc(var(--size) / 2) calc(var(--size) / 2);
+    background-image:
+      radial-gradient(#000 5%, #0000 6%), radial-gradient(#000 5%, #0000 6%);
+    background-position:
+      0 0,
+      calc(var(--size) / 2) calc(var(--size) / 2);
     background-size: var(--size) var(--size);
     z-index: -1;
   }

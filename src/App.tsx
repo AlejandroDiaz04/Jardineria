@@ -4,8 +4,6 @@ import Nosotros from "./components/Nosotros/Nosotros";
 import Navbar from "./components/Navbar/Navbar";
 import Servicios from "./components/Servicio/Servicios";
 import Footer from "./components/Footer/Footer";
-import Pattern from "./ui-materials/Pattern";
-
 
 function App() {
   return (

@@ -1,5 +1,3 @@
-import type test from "node:test";
-import React from "react";
 type testimonialCard = {
   name: string;
   stars: number;

@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import ButtonPlants from "../../ui-materials/Button-plants";
 import "./Paisajismo-empastado.css";
@@ -6,13 +5,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import Footer from "../../components/Footer/Footer";
 import ButtonSlideBar from "../../ui-materials/ButtonSlideBar";
+import { useState } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 type Props = {};
 
-const PaisajismoEmpastado = (props: Props) => {
+const PaisajismoEmpastado = ({}: Props) => {
   const servicios = [
     {
       titulo: "Instalación de Césped Artificial",
@@ -102,8 +102,8 @@ const PaisajismoEmpastado = (props: Props) => {
     },
   ];
 
-  const [open, setOpen] = React.useState(false);
-  const [dropdownOpen, setDropdownOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const handleClick = () => {
     setOpen(!open);

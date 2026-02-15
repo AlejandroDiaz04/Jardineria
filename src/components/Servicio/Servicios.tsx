@@ -1,4 +1,3 @@
-import React from "react";
 import "./Servicios.css";
 import VerMasButtom from "../../ui-materials/StyleWraperButtom";
 

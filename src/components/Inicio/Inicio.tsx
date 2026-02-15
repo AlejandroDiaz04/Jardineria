@@ -1,6 +1,4 @@
 import "./Inicio.css";
-import Redes from "../../ui-materials/Redes-sociales";
-import Button from "../../ui-materials/Button";
 import ButtonPlants from "../../ui-materials/Button-plants";
 import AOS from "aos";
 import "aos/dist/aos.css";
